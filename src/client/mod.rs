@@ -1323,7 +1323,7 @@ impl IotHubClient {
         }
 
         if tx_confirm.send(succeeded).is_err() {
-            error!(
+            warn!(
                 "c_reported_twin_callback({trace_id}): cannot send confirmation result since receiver already timed out and dropped"
             );
         }
@@ -1458,7 +1458,7 @@ impl IotHubClient {
         }
 
         if tx_confirm.send(succeeded).is_err() {
-            error!(
+            warn!(
                 "c_d2c_confirmation_callback({trace_id}): cannot send confirmation result since receiver already timed out and dropped"
             )
         };
